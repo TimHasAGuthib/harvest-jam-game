@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://b3ic4571lqmw2"]
+
+[ext_resource type="Script" uid="uid://b3kadsj2vk8x5" path="res://player.gd" id="1_4flbx"]
+[ext_resource type="Texture2D" uid="uid://dql508h81u5mh" path="res://sale-idlde.png" id="2_i3pqv"]
+[ext_resource type="Texture2D" uid="uid://4a35uenwjcqw" path="res://sale-run.png" id="3_hqtel"]
+[ext_resource type="Script" uid="uid://bis1rcqay13l" path="res://animation_component.gd" id="4_hqtel"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vcyhq"]
+size = Vector2(64, 60)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0200s"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sweqy"]
+atlas = ExtResource("2_i3pqv")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2hs0m"]
+atlas = ExtResource("2_i3pqv")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1jxqw"]
+atlas = ExtResource("3_hqtel")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dw050"]
+atlas = ExtResource("3_hqtel")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b26j0"]
+atlas = ExtResource("3_hqtel")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vcyhq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sweqy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2hs0m")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1jxqw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dw050")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b26j0")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 5.0
+}]
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1227583610 groups=["player"]]
+collision_layer = 2
+script = ExtResource("1_4flbx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1763192928]
+shape = SubResource("RectangleShape2D_vcyhq")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1015355184]
+sprite_frames = SubResource("SpriteFrames_0200s")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=439327131]
+position_smoothing_enabled = true
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="." unique_id=1521963815]
+sprite_frames = SubResource("SpriteFrames_vcyhq")
+animation = &"run"
+autoplay = "run"
+
+[node name="AnimationComponent" type="Node" parent="." unique_id=440232168]
+script = ExtResource("4_hqtel")
+metadata/_custom_type_script = "uid://bis1rcqay13l"

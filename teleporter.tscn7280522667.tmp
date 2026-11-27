@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://bcoj2g18sgmli"]
+
+[ext_resource type="Script" uid="uid://5n3o02l3euk3" path="res://teleporter.gd" id="1_eumkw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0200s"]
+
+[node name="Area2D" type="Area2D" unique_id=1197379855]
+script = ExtResource("1_eumkw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1377987758]
+shape = SubResource("RectangleShape2D_0200s")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

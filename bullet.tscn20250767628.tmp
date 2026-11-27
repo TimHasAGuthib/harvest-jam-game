@@ -1,0 +1,154 @@
+[gd_scene format=3 uid="uid://doap4va4ynmj8"]
+
+[ext_resource type="Script" uid="uid://bco7wgkr4nb8i" path="res://bullet.gd" id="1_v7oki"]
+[ext_resource type="Texture2D" uid="uid://bneii1r43s6d8" path="res://star_bullet.png" id="2_v8qja"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_t4vbm"]
+particles_animation = true
+particles_anim_h_frames = 2
+particles_anim_v_frames = 1
+particles_anim_loop = true
+
+[sub_resource type="Curve" id="Curve_t4vbm"]
+_data = [Vector2(0, 0.5617978), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_v8qja"]
+curve = SubResource("Curve_t4vbm")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_v8qja"]
+particle_flag_disable_z = true
+gravity = Vector3(0, 0, 0)
+alpha_curve = SubResource("CurveTexture_v8qja")
+anim_speed_min = 4.0
+anim_speed_max = 4.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rtl8c"]
+size = Vector2(20, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t4vbm"]
+atlas = ExtResource("2_v8qja")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2b2rl"]
+atlas = ExtResource("2_v8qja")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0200s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t4vbm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2b2rl")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 12.0
+}]
+
+[sub_resource type="Animation" id="Animation_v8qja"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_t4vbm"]
+resource_name = "fade"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(2, 2), Vector2(4, 4)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.16666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_2b2rl"]
+_data = {
+&"RESET": SubResource("Animation_v8qja"),
+&"fade": SubResource("Animation_t4vbm")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v8qja"]
+size = Vector2(22, 21)
+
+[node name="bullet" type="Area2D" unique_id=1650653718 groups=["bullet"]]
+z_index = 1
+collision_layer = 16
+collision_mask = 42
+script = ExtResource("1_v7oki")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1845303758]
+modulate = Color(1, 0, 0, 1)
+z_index = -1
+material = SubResource("CanvasItemMaterial_t4vbm")
+amount = 5
+texture = ExtResource("2_v8qja")
+lifetime = 0.3
+process_material = SubResource("ParticleProcessMaterial_v8qja")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1982199556]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_rtl8c")
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=1988189456]
+target_position = Vector2(18, 0)
+collision_mask = 40
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1504941706]
+sprite_frames = SubResource("SpriteFrames_0200s")
+autoplay = "default"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1707828503]
+libraries/ = SubResource("AnimationLibrary_2b2rl")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=981583902]
+collision_layer = 0
+collision_mask = 32
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Area2D" unique_id=1217487430]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_v8qja")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://dnlnsn8mpihaa"]
+
+[ext_resource type="Script" uid="uid://brvvymdr0f40h" path="res://button2.gd" id="1_u85df"]
+[ext_resource type="Texture2D" uid="uid://c57xrplwh40gj" path="res://button.png" id="2_a32lx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cpiq0"]
+size = Vector2(30, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a32lx"]
+atlas = ExtResource("2_a32lx")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cpiq0"]
+atlas = ExtResource("2_a32lx")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_m3xb4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a32lx")
+}],
+"loop": 1,
+"name": &"pressed",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cpiq0")
+}],
+"loop": 1,
+"name": &"up",
+"speed": 5.0
+}]
+
+[node name="Area2D" type="Area2D" unique_id=155848858 groups=["button"]]
+collision_layer = 0
+collision_mask = 18
+script = ExtResource("1_u85df")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2140894030]
+position = Vector2(0, 11)
+shape = SubResource("RectangleShape2D_cpiq0")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2127196210]
+position = Vector2(0, -3)
+scale = Vector2(1.2, 1.2)
+sprite_frames = SubResource("SpriteFrames_m3xb4")
+animation = &"pressed"
+autoplay = "up"
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

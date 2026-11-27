@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://dvmqlgqtmcfes"]
+
+[ext_resource type="Script" uid="uid://dv1kau6y86pc5" path="res://menu.gd" id="1_ouk20"]
+[ext_resource type="Texture2D" uid="uid://b471w41vxo8kl" path="res://menubg.png" id="3_4hy44"]
+[ext_resource type="Texture2D" uid="uid://cswue5tv6qkfh" path="res://menustart2.png" id="3_mae5d"]
+[ext_resource type="Shader" uid="uid://caht1qhfewafj" path="res://shadow.gdshader" id="3_nrnbx"]
+[ext_resource type="Texture2D" uid="uid://w6oq1diaghy8" path="res://menustart1.png" id="3_ytr4m"]
+[ext_resource type="Texture2D" uid="uid://bpik73jyy7ddl" path="res://menusettings1.png" id="5_l48gv"]
+[ext_resource type="Texture2D" uid="uid://b6vm81i2llelj" path="res://menusettings2.png" id="6_ecwwl"]
+[ext_resource type="Texture2D" uid="uid://pvieuqghj5uh" path="res://menuselect1.png" id="7_kk3ma"]
+[ext_resource type="Texture2D" uid="uid://ctu1u0nrrmlvm" path="res://menuselect2.png" id="8_nrnbx"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_iqepy"]
+shader = ExtResource("3_nrnbx")
+shader_parameter/debug = false
+shader_parameter/border_scale = 2.0
+shader_parameter/shadow_offset = Vector2(-4.735, -1.925)
+shader_parameter/color = Color(0, 0, 0, 0.208)
+shader_parameter/blur_amount = 0.0
+shader_parameter/shadow_scale = 1.5
+shader_parameter/disable_rotating = false
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nrnbx"]
+shader = ExtResource("3_nrnbx")
+shader_parameter/debug = false
+shader_parameter/border_scale = 2.0
+shader_parameter/shadow_offset = Vector2(-4.735, -1.925)
+shader_parameter/color = Color(0, 0, 0, 0.53)
+shader_parameter/blur_amount = 0.0
+shader_parameter/shadow_scale = 1.5
+shader_parameter/disable_rotating = false
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_h1wq0"]
+
+[node name="Menu" type="Control" unique_id=1107520431]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_ouk20")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1049635276]
+layer = -86
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=192756852]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_4hy44")
+
+[node name="start" type="TextureButton" parent="." unique_id=1658577486]
+material = SubResource("ShaderMaterial_iqepy")
+layout_mode = 1
+offset_left = 57.0
+offset_top = 33.0
+offset_right = 131.0
+offset_bottom = 111.0
+scale = Vector2(3.6, 3.6)
+texture_normal = ExtResource("3_ytr4m")
+texture_pressed = ExtResource("3_mae5d")
+
+[node name="settings" type="TextureButton" parent="." unique_id=1771524050]
+material = SubResource("ShaderMaterial_nrnbx")
+layout_mode = 1
+offset_left = 830.0
+offset_top = 153.0
+offset_right = 904.0
+offset_bottom = 231.0
+scale = Vector2(3.6, 3.6)
+texture_normal = ExtResource("5_l48gv")
+texture_pressed = ExtResource("6_ecwwl")
+
+[node name="select" type="TextureButton" parent="." unique_id=292305793]
+material = SubResource("ShaderMaterial_h1wq0")
+layout_mode = 1
+offset_left = 330.0
+offset_top = 383.0
+offset_right = 388.0
+offset_bottom = 447.0
+scale = Vector2(3.6, 3.6)
+texture_normal = ExtResource("7_kk3ma")
+texture_pressed = ExtResource("8_nrnbx")
+
+[connection signal="pressed" from="start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="settings" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="select" to="." method="_on_select_pressed"]

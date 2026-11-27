@@ -1,0 +1,254 @@
+[gd_scene format=3 uid="uid://b3ic4571lqmw2"]
+
+[ext_resource type="Script" uid="uid://b3kadsj2vk8x5" path="res://player.gd" id="1_4flbx"]
+[ext_resource type="Texture2D" uid="uid://x03jebvh3pid" path="res://sale_choke.png" id="2_1jxqw"]
+[ext_resource type="Texture2D" uid="uid://dql508h81u5mh" path="res://sale-idlde.png" id="2_i3pqv"]
+[ext_resource type="Texture2D" uid="uid://d3cvprslgd7ow" path="res://sale-jump.png" id="3_2hs0m"]
+[ext_resource type="Texture2D" uid="uid://4a35uenwjcqw" path="res://sale-run.png" id="3_hqtel"]
+[ext_resource type="Script" uid="uid://bis1rcqay13l" path="res://animation_component.gd" id="4_hqtel"]
+[ext_resource type="Texture2D" uid="uid://cahoaduthmue7" path="res://star.png" id="5_sweqy"]
+[ext_resource type="AudioStream" uid="uid://c6yy7jch8of2h" path="res://footsteps.wav" id="8_dw050"]
+[ext_resource type="AudioStream" uid="uid://dwtnu6a4t57jt" path="res://footstep2.wav" id="9_b26j0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vcyhq"]
+size = Vector2(26, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u1c27"]
+atlas = ExtResource("2_1jxqw")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sweqy"]
+atlas = ExtResource("2_i3pqv")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2hs0m"]
+atlas = ExtResource("2_i3pqv")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ivps1"]
+atlas = ExtResource("3_2hs0m")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_urp6f"]
+atlas = ExtResource("3_2hs0m")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1jxqw"]
+atlas = ExtResource("3_hqtel")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dw050"]
+atlas = ExtResource("3_hqtel")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b26j0"]
+atlas = ExtResource("3_hqtel")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vcyhq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u1c27")
+}],
+"loop": 1,
+"name": &"choke",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sweqy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2hs0m")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ivps1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_urp6f")
+}],
+"loop": 1,
+"name": &"jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1jxqw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dw050")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b26j0")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 12.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nvl01"]
+atlas = ExtResource("5_sweqy")
+region = Rect2(8, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n7ghd"]
+atlas = ExtResource("5_sweqy")
+region = Rect2(0, 0, 8, 8)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2hs0m"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nvl01")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n7ghd")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1ikbw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n7ghd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nvl01")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="Animation" id="Animation_2hs0m"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D/Eyes/eye_1:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D/Eyes/eye_2:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_1jxqw"]
+resource_name = "recharge"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D/Eyes/eye_1:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1.5, 1.5), Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D/Eyes/eye_2:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1.5, 1.5), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_dw050"]
+_data = {
+&"RESET": SubResource("Animation_2hs0m"),
+&"recharge": SubResource("Animation_1jxqw")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1jxqw"]
+size = Vector2(26, 48)
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_2de0x"]
+random_pitch = 1.122462
+random_volume_offset_db = 4.0
+streams_count = 2
+stream_0/stream = ExtResource("8_dw050")
+stream_1/stream = ExtResource("9_b26j0")
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1227583610 node_paths=PackedStringArray("animation_component") groups=["player"]]
+collision_layer = 2
+script = ExtResource("1_4flbx")
+animation_component = NodePath("AnimationComponent")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1763192928]
+position = Vector2(0, 6)
+shape = SubResource("RectangleShape2D_vcyhq")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=439327131]
+offset = Vector2(0, -37.965)
+position_smoothing_enabled = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1521963815]
+z_index = 1
+sprite_frames = SubResource("SpriteFrames_vcyhq")
+animation = &"choke"
+frame_progress = 0.8658154
+
+[node name="Eyes" type="Node2D" parent="AnimatedSprite2D" unique_id=1103738005]
+
+[node name="eye_1" type="AnimatedSprite2D" parent="AnimatedSprite2D/Eyes" unique_id=1111097308]
+position = Vector2(10, -11)
+sprite_frames = SubResource("SpriteFrames_2hs0m")
+autoplay = "default"
+
+[node name="eye_2" type="AnimatedSprite2D" parent="AnimatedSprite2D/Eyes" unique_id=1212033762]
+position = Vector2(0, -11)
+sprite_frames = SubResource("SpriteFrames_1ikbw")
+autoplay = "default"
+
+[node name="AnimationComponent" type="Node" parent="." unique_id=440232168]
+script = ExtResource("4_hqtel")
+metadata/_custom_type_script = "uid://bis1rcqay13l"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=562719381]
+libraries/ = SubResource("AnimationLibrary_dw050")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=497225125]
+collision_layer = 0
+collision_mask = 64
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Area2D" unique_id=1051328500]
+position = Vector2(0, 6)
+shape = SubResource("RectangleShape2D_1jxqw")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1042255711]
+stream = SubResource("AudioStreamRandomizer_2de0x")
+volume_db = -17.0
+bus = &"Sfx"
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
