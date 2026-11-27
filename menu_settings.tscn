@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://ptmudppkc4cj"]
+
+[ext_resource type="Texture2D" uid="uid://b471w41vxo8kl" path="res://menubg.png" id="1_in203"]
+[ext_resource type="PackedScene" uid="uid://cqqkob8k1v276" path="res://volume_slider.tscn" id="2_gjw66"]
+
+[node name="Control" type="Control" unique_id=1972120394]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=460657093]
+layer = -86
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=692684714]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_in203")
+metadata/_edit_use_anchors_ = true
+
+[node name="VolumeSlider" parent="." unique_id=1184230015 instance=ExtResource("2_gjw66")]
+layout_mode = 0
+offset_left = 405.0
+offset_top = 226.0
+offset_right = 637.0
+offset_bottom = 242.0

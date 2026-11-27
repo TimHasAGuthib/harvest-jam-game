@@ -25,12 +25,20 @@ shader = ExtResource("3_nrnbx")
 shader_parameter/debug = false
 shader_parameter/border_scale = 2.0
 shader_parameter/shadow_offset = Vector2(-4.735, -1.925)
-shader_parameter/color = Color(0, 0, 0, 0.53)
+shader_parameter/color = Color(0, 0, 0, 0.208)
 shader_parameter/blur_amount = 0.0
 shader_parameter/shadow_scale = 1.5
 shader_parameter/disable_rotating = false
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_h1wq0"]
+shader = ExtResource("3_nrnbx")
+shader_parameter/debug = false
+shader_parameter/border_scale = 2.0
+shader_parameter/shadow_offset = Vector2(-4.735, -1.925)
+shader_parameter/color = Color(0, 0, 0, 0.208)
+shader_parameter/blur_amount = 0.0
+shader_parameter/shadow_scale = 1.5
+shader_parameter/disable_rotating = false
 
 [node name="Menu" type="Control" unique_id=1107520431]
 layout_mode = 3
@@ -49,6 +57,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("3_4hy44")
+metadata/_edit_use_anchors_ = true
 
 [node name="start" type="TextureButton" parent="." unique_id=1658577486]
 material = SubResource("ShaderMaterial_iqepy")

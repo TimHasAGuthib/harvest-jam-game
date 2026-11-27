@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cqqkob8k1v276"]
+
+[ext_resource type="Script" uid="uid://bdbsp8sunos6" path="res://volume_slider.gd" id="1_e8uio"]
+
+[node name="VolumeSlider" type="HSlider" unique_id=1184230015]
+offset_right = 8.0
+offset_bottom = 16.0
+value = 100.0
+script = ExtResource("1_e8uio")
