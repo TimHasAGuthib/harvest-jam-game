@@ -10,12 +10,12 @@
 [ext_resource type="PackedScene" uid="uid://cwp2h2lhpn3yr" path="res://Levels/level_something2.tscn" id="2_vef74"]
 [ext_resource type="PackedScene" uid="uid://dgdjft1p364fm" path="res://Levels/level_2.tscn" id="3_fc0e3"]
 [ext_resource type="PackedScene" uid="uid://crjy3iv86585s" path="res://Levels/level_4.tscn" id="5_eow3j"]
-[ext_resource type="PackedScene" uid="uid://op5n6g21y6g0" path="res://level_something_4.tscn" id="5_mfdv2"]
-[ext_resource type="PackedScene" uid="uid://cli5umw2bfwsq" path="res://level_something_5.tscn" id="11_iotsf"]
-[ext_resource type="PackedScene" uid="uid://6j7cikx77xk1" path="res://level_something_7.tscn" id="12_lc2xo"]
-[ext_resource type="PackedScene" uid="uid://cn0ck2q2322am" path="res://level_something_8.tscn" id="13_215e1"]
-[ext_resource type="PackedScene" uid="uid://dhv4842ciffl5" path="res://level_something_9.tscn" id="14_7sc4i"]
-[ext_resource type="PackedScene" uid="uid://b3aocflin6mq2" path="res://level_something_11.tscn" id="15_80cx4"]
+[ext_resource type="PackedScene" uid="uid://op5n6g21y6g0" path="res://Levels/level_something_4.tscn" id="5_mfdv2"]
+[ext_resource type="PackedScene" uid="uid://cli5umw2bfwsq" path="res://Levels/level_something_5.tscn" id="11_iotsf"]
+[ext_resource type="PackedScene" uid="uid://6j7cikx77xk1" path="res://Levels/level_something_7.tscn" id="12_lc2xo"]
+[ext_resource type="PackedScene" uid="uid://cn0ck2q2322am" path="res://Levels/level_something_8.tscn" id="13_215e1"]
+[ext_resource type="PackedScene" uid="uid://dhv4842ciffl5" path="res://Levels/level_something_9.tscn" id="14_7sc4i"]
+[ext_resource type="PackedScene" uid="uid://b3aocflin6mq2" path="res://Levels/level_something_11.tscn" id="15_80cx4"]
 
 [node name="game" type="Node2D" unique_id=1836346859 groups=["game"]]
 script = ExtResource("1_feb5d")

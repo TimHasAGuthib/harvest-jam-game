@@ -1,29 +1,107 @@
 [gd_scene format=3 uid="uid://ptmudppkc4cj"]
 
-[ext_resource type="Texture2D" uid="uid://b471w41vxo8kl" path="res://menubg.png" id="1_in203"]
+[ext_resource type="Shader" uid="uid://caht1qhfewafj" path="res://shadow.gdshader" id="1_nki0e"]
 [ext_resource type="PackedScene" uid="uid://cqqkob8k1v276" path="res://volume_slider.tscn" id="2_gjw66"]
+[ext_resource type="Texture2D" uid="uid://d0ttrv0j0gjq3" path="res://pause-menu.png" id="2_mh2mw"]
+[ext_resource type="Texture2D" uid="uid://cb1bn30nxfuls" path="res://sound_channels1.png" id="3_674b8"]
+[ext_resource type="Texture2D" uid="uid://btmn5ladqjs7r" path="res://sound_channels2.png" id="4_xo024"]
+[ext_resource type="Texture2D" uid="uid://ccrwsp0yks8v3" path="res://sound_channels3.png" id="5_nki0e"]
+[ext_resource type="Texture2D" uid="uid://pnyd5ixf1w6" path="res://settings-text.png" id="6_xo024"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5ugwo"]
+shader = ExtResource("1_nki0e")
+shader_parameter/debug = false
+shader_parameter/border_scale = 2.0
+shader_parameter/shadow_offset = Vector2(-4.735, -1.925)
+shader_parameter/color = Color(0, 0, 0, 0.208)
+shader_parameter/blur_amount = 0.0
+shader_parameter/shadow_scale = 1.5
+shader_parameter/disable_rotating = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5ugwo"]
+bg_color = Color(0.36862746, 0.5529412, 0.654902, 1)
+border_width_left = 3
+border_color = Color(0, 0, 0, 1)
 
 [node name="Control" type="Control" unique_id=1972120394]
 layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=460657093]
-layer = -86
-
-[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=692684714]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("1_in203")
-metadata/_edit_use_anchors_ = true
+metadata/_edit_lock_ = true
 
-[node name="VolumeSlider" parent="." unique_id=1184230015 instance=ExtResource("2_gjw66")]
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1732031194]
+material = SubResource("ShaderMaterial_5ugwo")
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -64.0
+offset_top = -64.0
+offset_right = 64.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(3.6, 3.6)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = ExtResource("2_mh2mw")
+metadata/_edit_lock_ = true
+
+[node name="VolumeSlider" parent="TextureRect" unique_id=1184230015 instance=ExtResource("2_gjw66")]
 layout_mode = 0
-offset_left = 405.0
-offset_top = 226.0
-offset_right = 637.0
-offset_bottom = 242.0
+offset_left = 43.333336
+offset_top = 66.111115
+offset_right = 170.33331
+offset_bottom = 82.111115
+scale = Vector2(0.54, 0.54)
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_5ugwo")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_5ugwo")
+bus_name = "Master"
+
+[node name="VolumeSlider2" parent="TextureRect" unique_id=1776693728 instance=ExtResource("2_gjw66")]
+layout_mode = 0
+offset_left = 43.611115
+offset_top = 93.05554
+offset_right = 170.6111
+offset_bottom = 109.05554
+scale = Vector2(0.54, 0.54)
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_5ugwo")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_5ugwo")
+bus_name = "Music"
+
+[node name="VolumeSlider3" parent="TextureRect" unique_id=168715978 instance=ExtResource("2_gjw66")]
+layout_mode = 0
+offset_left = 37.22223
+offset_top = 125.55557
+offset_right = 164.22221
+offset_bottom = 141.55557
+scale = Vector2(0.54, 0.54)
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_5ugwo")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_5ugwo")
+bus_name = "Sfx"
+
+[node name="SoundChannels1" type="Sprite2D" parent="TextureRect" unique_id=1618464048]
+position = Vector2(78.6111, 84.44445)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("3_674b8")
+
+[node name="SoundChannels2" type="Sprite2D" parent="TextureRect" unique_id=1015267553]
+position = Vector2(74.44446, 116.94444)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("4_xo024")
+
+[node name="SoundChannels3" type="Sprite2D" parent="TextureRect" unique_id=185237656]
+position = Vector2(79.72221, 56.388897)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("5_nki0e")
+
+[node name="SettingsText" type="Sprite2D" parent="TextureRect" unique_id=1110785088]
+position = Vector2(85.27779, 31.666666)
+scale = Vector2(1.13, 0.784)
+texture = ExtResource("6_xo024")
+hframes = 4
+frame = 3

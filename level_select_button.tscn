@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://4p6ohadnjrgj"]
+
+[ext_resource type="Shader" uid="uid://caht1qhfewafj" path="res://shadow.gdshader" id="1_2l2g4"]
+[ext_resource type="Texture2D" uid="uid://b2c26txlrjngq" path="res://level_button.png" id="1_kloqe"]
+[ext_resource type="Script" uid="uid://b5q7taqyn0k3g" path="res://level_select_button.gd" id="3_prwof"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_146ll"]
+shader = ExtResource("1_2l2g4")
+shader_parameter/debug = false
+shader_parameter/border_scale = 2.0
+shader_parameter/shadow_offset = Vector2(-1.535, -1.49)
+shader_parameter/color = Color(0, 0, 0, 0.208)
+shader_parameter/blur_amount = 0.0
+shader_parameter/shadow_scale = 1.5
+shader_parameter/disable_rotating = false
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_vcyhq"]
+
+[node name="TextureButton" type="TextureButton" unique_id=884042725]
+material = SubResource("ShaderMaterial_146ll")
+offset_right = 24.0
+offset_bottom = 24.0
+disabled = true
+texture_normal = ExtResource("1_kloqe")
+texture_disabled = SubResource("CanvasTexture_vcyhq")
+script = ExtResource("3_prwof")

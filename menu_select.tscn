@@ -1,0 +1,128 @@
+[gd_scene format=3 uid="uid://0ej33l3lw48x"]
+
+[ext_resource type="Shader" uid="uid://caht1qhfewafj" path="res://shadow.gdshader" id="1_2q5kl"]
+[ext_resource type="Texture2D" uid="uid://bnrl5ncdukpwt" path="res://menu-board.png" id="1_qpq8u"]
+[ext_resource type="PackedScene" uid="uid://4p6ohadnjrgj" path="res://level_select_button.tscn" id="3_146ll"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_g7jxm"]
+shader = ExtResource("1_2q5kl")
+shader_parameter/debug = false
+shader_parameter/border_scale = 2.0
+shader_parameter/shadow_offset = Vector2(-4.735, -1.925)
+shader_parameter/color = Color(0, 0, 0, 0.208)
+shader_parameter/blur_amount = 0.0
+shader_parameter/shadow_scale = 1.5
+shader_parameter/disable_rotating = false
+
+[node name="MenuSelect" type="Control" unique_id=444687357]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=2146058383]
+material = SubResource("ShaderMaterial_g7jxm")
+layout_mode = 1
+offset_left = 112.0
+offset_top = 80.0
+offset_right = 359.0
+offset_bottom = 214.0
+scale = Vector2(3.6, 3.6)
+texture = ExtResource("1_qpq8u")
+
+[node name="CenterContainer" type="CenterContainer" parent="TextureRect" unique_id=1343649709]
+layout_mode = 0
+offset_left = 20.000002
+offset_top = 22.222221
+offset_right = 226.66669
+offset_bottom = 120.0
+
+[node name="GridContainer" type="GridContainer" parent="TextureRect/CenterContainer" unique_id=98630985]
+layout_mode = 2
+columns = 7
+
+[node name="TextureButton" parent="TextureRect/CenterContainer/GridContainer" unique_id=884042725 instance=ExtResource("3_146ll")]
+layout_mode = 2
+send_to_level = 1
+
+[node name="TextureButton21" parent="TextureRect/CenterContainer/GridContainer" unique_id=923528008 instance=ExtResource("3_146ll")]
+layout_mode = 2
+send_to_level = 2
+
+[node name="TextureButton2" parent="TextureRect/CenterContainer/GridContainer" unique_id=610278266 instance=ExtResource("3_146ll")]
+layout_mode = 2
+send_to_level = 3
+
+[node name="TextureButton3" parent="TextureRect/CenterContainer/GridContainer" unique_id=681530797 instance=ExtResource("3_146ll")]
+layout_mode = 2
+send_to_level = 4
+
+[node name="TextureButton4" parent="TextureRect/CenterContainer/GridContainer" unique_id=950385415 instance=ExtResource("3_146ll")]
+layout_mode = 2
+send_to_level = 5
+
+[node name="TextureButton5" parent="TextureRect/CenterContainer/GridContainer" unique_id=2021263547 instance=ExtResource("3_146ll")]
+layout_mode = 2
+send_to_level = 6
+
+[node name="TextureButton6" parent="TextureRect/CenterContainer/GridContainer" unique_id=1535470709 instance=ExtResource("3_146ll")]
+layout_mode = 2
+send_to_level = 7
+
+[node name="TextureButton7" parent="TextureRect/CenterContainer/GridContainer" unique_id=1342120716 instance=ExtResource("3_146ll")]
+layout_mode = 2
+send_to_level = 8
+
+[node name="TextureButton8" parent="TextureRect/CenterContainer/GridContainer" unique_id=254510991 instance=ExtResource("3_146ll")]
+layout_mode = 2
+send_to_level = 9
+
+[node name="TextureButton9" parent="TextureRect/CenterContainer/GridContainer" unique_id=1639001549 instance=ExtResource("3_146ll")]
+layout_mode = 2
+send_to_level = 10
+
+[node name="TextureButton10" parent="TextureRect/CenterContainer/GridContainer" unique_id=1591996595 instance=ExtResource("3_146ll")]
+layout_mode = 2
+send_to_level = 11
+
+[node name="TextureButton11" parent="TextureRect/CenterContainer/GridContainer" unique_id=1903631803 instance=ExtResource("3_146ll")]
+layout_mode = 2
+send_to_level = 12
+
+[node name="TextureButton12" parent="TextureRect/CenterContainer/GridContainer" unique_id=596084505 instance=ExtResource("3_146ll")]
+layout_mode = 2
+send_to_level = 13
+
+[node name="TextureButton13" parent="TextureRect/CenterContainer/GridContainer" unique_id=48865593 instance=ExtResource("3_146ll")]
+layout_mode = 2
+send_to_level = 14
+
+[node name="TextureButton14" parent="TextureRect/CenterContainer/GridContainer" unique_id=1177769766 instance=ExtResource("3_146ll")]
+layout_mode = 2
+send_to_level = 15
+
+[node name="TextureButton15" parent="TextureRect/CenterContainer/GridContainer" unique_id=25647001 instance=ExtResource("3_146ll")]
+layout_mode = 2
+send_to_level = 16
+
+[node name="TextureButton16" parent="TextureRect/CenterContainer/GridContainer" unique_id=195248904 instance=ExtResource("3_146ll")]
+layout_mode = 2
+send_to_level = 17
+
+[node name="TextureButton17" parent="TextureRect/CenterContainer/GridContainer" unique_id=937574421 instance=ExtResource("3_146ll")]
+layout_mode = 2
+send_to_level = 18
+
+[node name="TextureButton18" parent="TextureRect/CenterContainer/GridContainer" unique_id=1611343002 instance=ExtResource("3_146ll")]
+layout_mode = 2
+send_to_level = 19
+
+[node name="TextureButton19" parent="TextureRect/CenterContainer/GridContainer" unique_id=36599102 instance=ExtResource("3_146ll")]
+layout_mode = 2
+send_to_level = 20
+
+[node name="TextureButton20" parent="TextureRect/CenterContainer/GridContainer" unique_id=1507079152 instance=ExtResource("3_146ll")]
+layout_mode = 2
+send_to_level = 21

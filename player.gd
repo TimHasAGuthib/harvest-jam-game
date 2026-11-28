@@ -64,11 +64,11 @@ func _shoot():
 
 
 
-func _on_area_2d_body_entered(body: Node2D) -> void:
+func _on_area_2d_body_entered(_body: Node2D) -> void:
 		
 		able_to_shoot = false
 
-func _on_area_2d_body_exited(body: Node2D) -> void:
+func _on_area_2d_body_exited(_body: Node2D) -> void:
 	if get_tree().get_nodes_in_group("bullet").is_empty() or get_tree().get_first_node_in_group("bullet").is_destroying == true:
 			able_to_shoot = true
 

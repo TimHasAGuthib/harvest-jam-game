@@ -1,9 +1,25 @@
 [gd_scene format=3 uid="uid://cqqkob8k1v276"]
 
 [ext_resource type="Script" uid="uid://bdbsp8sunos6" path="res://volume_slider.gd" id="1_e8uio"]
+[ext_resource type="Texture2D" uid="uid://dib6knj7w24do" path="res://volume-grabber.png" id="1_v8uwh"]
+[ext_resource type="Texture2D" uid="uid://p771oib8fpdv" path="res://tick-slider.png" id="2_5ugwo"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_upjiq"]
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0, 0, 1)
+expand_margin_top = 3.0
+expand_margin_bottom = 3.0
 
 [node name="VolumeSlider" type="HSlider" unique_id=1184230015]
 offset_right = 8.0
 offset_bottom = 16.0
-value = 100.0
+theme_override_icons/grabber = ExtResource("1_v8uwh")
+theme_override_icons/grabber_highlight = ExtResource("1_v8uwh")
+theme_override_icons/tick = ExtResource("2_5ugwo")
+theme_override_styles/slider = SubResource("StyleBoxFlat_upjiq")
+max_value = 1.0
+step = 0.01
 script = ExtResource("1_e8uio")

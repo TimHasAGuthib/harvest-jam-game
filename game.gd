@@ -7,11 +7,12 @@ signal next_level
 var level = 1
 @onready var player = get_tree().get_first_node_in_group("player")
 func _ready() -> void:
+	start_level_debug = Global.data["levels_unlocked"]
 	level = start_level_debug
 	load_level()
 var changing_level := false
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("restart"):
 		var game = get_tree().get_first_node_in_group("game")
 		game._restart_level()

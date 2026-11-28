@@ -9,6 +9,10 @@
 [ext_resource type="Texture2D" uid="uid://b6vm81i2llelj" path="res://menusettings2.png" id="6_ecwwl"]
 [ext_resource type="Texture2D" uid="uid://pvieuqghj5uh" path="res://menuselect1.png" id="7_kk3ma"]
 [ext_resource type="Texture2D" uid="uid://ctu1u0nrrmlvm" path="res://menuselect2.png" id="8_nrnbx"]
+[ext_resource type="PackedScene" uid="uid://ptmudppkc4cj" path="res://menu_settings.tscn" id="10_iqepy"]
+[ext_resource type="Texture2D" uid="uid://digoluepxa7ld" path="res://back_button3.png" id="11_dwrpx"]
+[ext_resource type="Texture2D" uid="uid://dc7t3rda4ta8v" path="res://back_button.png" id="11_h1wq0"]
+[ext_resource type="PackedScene" uid="uid://0ej33l3lw48x" path="res://menu_select.tscn" id="13_g7jxm"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_iqepy"]
 shader = ExtResource("3_nrnbx")
@@ -42,9 +46,11 @@ shader_parameter/disable_rotating = false
 
 [node name="Menu" type="Control" unique_id=1107520431]
 layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1_ouk20")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1049635276]
@@ -59,39 +65,75 @@ grow_vertical = 2
 texture = ExtResource("3_4hy44")
 metadata/_edit_use_anchors_ = true
 
-[node name="start" type="TextureButton" parent="." unique_id=1658577486]
-material = SubResource("ShaderMaterial_iqepy")
-layout_mode = 1
+[node name="Main" type="Control" parent="." unique_id=1334353231]
+anchors_preset = 0
 offset_left = 57.0
 offset_top = 33.0
-offset_right = 131.0
-offset_bottom = 111.0
+offset_right = 97.0
+offset_bottom = 73.0
+
+[node name="start" type="TextureButton" parent="Main" unique_id=1658577486]
+material = SubResource("ShaderMaterial_iqepy")
+layout_mode = 0
+offset_right = 74.0
+offset_bottom = 78.0
 scale = Vector2(3.6, 3.6)
 texture_normal = ExtResource("3_ytr4m")
 texture_pressed = ExtResource("3_mae5d")
 
-[node name="settings" type="TextureButton" parent="." unique_id=1771524050]
+[node name="settings" type="TextureButton" parent="Main" unique_id=1771524050]
 material = SubResource("ShaderMaterial_nrnbx")
-layout_mode = 1
-offset_left = 830.0
-offset_top = 153.0
-offset_right = 904.0
-offset_bottom = 231.0
+layout_mode = 0
+offset_left = 773.0
+offset_top = 120.0
+offset_right = 847.0
+offset_bottom = 198.0
 scale = Vector2(3.6, 3.6)
 texture_normal = ExtResource("5_l48gv")
 texture_pressed = ExtResource("6_ecwwl")
 
-[node name="select" type="TextureButton" parent="." unique_id=292305793]
+[node name="select" type="TextureButton" parent="Main" unique_id=292305793]
 material = SubResource("ShaderMaterial_h1wq0")
-layout_mode = 1
-offset_left = 330.0
-offset_top = 383.0
-offset_right = 388.0
-offset_bottom = 447.0
+layout_mode = 0
+offset_left = 273.0
+offset_top = 350.0
+offset_right = 331.0
+offset_bottom = 414.0
 scale = Vector2(3.6, 3.6)
 texture_normal = ExtResource("7_kk3ma")
 texture_pressed = ExtResource("8_nrnbx")
 
-[connection signal="pressed" from="start" to="." method="_on_start_pressed"]
-[connection signal="pressed" from="settings" to="." method="_on_settings_pressed"]
-[connection signal="pressed" from="select" to="." method="_on_select_pressed"]
+[node name="SettingsPage" parent="." unique_id=1972120394 instance=ExtResource("10_iqepy")]
+visible = false
+layout_mode = 1
+
+[node name="back" type="TextureButton" parent="SettingsPage/TextureRect" parent_id_path=PackedInt32Array(1972120394, 1732031194) index="7" unique_id=843814742]
+layout_mode = 0
+offset_left = 126.111145
+offset_top = 99.72223
+offset_right = 188.11115
+offset_bottom = 151.72223
+texture_normal = ExtResource("11_h1wq0")
+texture_pressed = ExtResource("11_dwrpx")
+
+[node name="MenuSelect" parent="." unique_id=444687357 instance=ExtResource("13_g7jxm")]
+visible = false
+layout_mode = 1
+
+[node name="back2" type="TextureButton" parent="MenuSelect/TextureRect" parent_id_path=PackedInt32Array(444687357, 2146058383) index="0" unique_id=152656381]
+layout_mode = 0
+offset_left = 212.5
+offset_top = -12.500008
+offset_right = 274.5
+offset_bottom = 39.499992
+texture_normal = ExtResource("11_h1wq0")
+texture_pressed = ExtResource("11_dwrpx")
+
+[connection signal="pressed" from="Main/start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="Main/settings" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="Main/select" to="." method="_on_select_pressed"]
+[connection signal="pressed" from="SettingsPage/TextureRect/back" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="MenuSelect/TextureRect/back2" to="." method="_on_back_2_pressed"]
+
+[editable path="SettingsPage"]
+[editable path="MenuSelect"]
