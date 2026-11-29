@@ -1,6 +1,8 @@
 extends Node
 const SAVE_PATH = "user://data.save"
 
+var queued_level: int = -1
+
 var data: Dictionary = {
 	"levels_unlocked": 1
 }

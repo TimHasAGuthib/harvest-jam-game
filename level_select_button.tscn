@@ -2,7 +2,9 @@
 
 [ext_resource type="Shader" uid="uid://caht1qhfewafj" path="res://shadow.gdshader" id="1_2l2g4"]
 [ext_resource type="Texture2D" uid="uid://b2c26txlrjngq" path="res://level_button.png" id="1_kloqe"]
+[ext_resource type="Texture2D" uid="uid://dchgd3hntasd8" path="res://blank.png" id="3_mrpfi"]
 [ext_resource type="Script" uid="uid://b5q7taqyn0k3g" path="res://level_select_button.gd" id="3_prwof"]
+[ext_resource type="FontFile" uid="uid://c8tn12s6agr2i" path="res://PressStart2P.ttf" id="5_n4i0g"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_146ll"]
 shader = ExtResource("1_2l2g4")
@@ -14,7 +16,10 @@ shader_parameter/blur_amount = 0.0
 shader_parameter/shadow_scale = 1.5
 shader_parameter/disable_rotating = false
 
-[sub_resource type="CanvasTexture" id="CanvasTexture_vcyhq"]
+[sub_resource type="LabelSettings" id="LabelSettings_qeq5k"]
+font = ExtResource("5_n4i0g")
+font_size = 8
+font_color = Color(0, 0, 0, 1)
 
 [node name="TextureButton" type="TextureButton" unique_id=884042725]
 material = SubResource("ShaderMaterial_146ll")
@@ -22,5 +27,27 @@ offset_right = 24.0
 offset_bottom = 24.0
 disabled = true
 texture_normal = ExtResource("1_kloqe")
-texture_disabled = SubResource("CanvasTexture_vcyhq")
+texture_disabled = ExtResource("3_mrpfi")
 script = ExtResource("3_prwof")
+send_to_level = null
+
+[node name="Label" type="Label" parent="." unique_id=1458949086]
+visible = false
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_qeq5k")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

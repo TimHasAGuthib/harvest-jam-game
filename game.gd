@@ -7,8 +7,11 @@ signal next_level
 var level = 1
 @onready var player = get_tree().get_first_node_in_group("player")
 func _ready() -> void:
-	start_level_debug = Global.data["levels_unlocked"]
-	level = start_level_debug
+
+	if Global.queued_level != -1:
+		start_level_debug = Global.queued_level
+		level = start_level_debug
+		Global.queued_level = -1
 	load_level()
 var changing_level := false
 
