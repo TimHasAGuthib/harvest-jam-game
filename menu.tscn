@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dvmqlgqtmcfes"]
 
 [ext_resource type="Script" uid="uid://dv1kau6y86pc5" path="res://menu.gd" id="1_ouk20"]
-[ext_resource type="Texture2D" uid="uid://b471w41vxo8kl" path="res://menubg.png" id="3_4hy44"]
+[ext_resource type="Texture2D" uid="uid://c83thw6fmv1lm" path="res://bg_tutorial.png" id="2_g7jxm"]
 [ext_resource type="Texture2D" uid="uid://cswue5tv6qkfh" path="res://menustart2.png" id="3_mae5d"]
 [ext_resource type="Shader" uid="uid://caht1qhfewafj" path="res://shadow.gdshader" id="3_nrnbx"]
 [ext_resource type="Texture2D" uid="uid://w6oq1diaghy8" path="res://menustart1.png" id="3_ytr4m"]
@@ -13,6 +13,9 @@
 [ext_resource type="Texture2D" uid="uid://digoluepxa7ld" path="res://back_button3.png" id="11_dwrpx"]
 [ext_resource type="Texture2D" uid="uid://dc7t3rda4ta8v" path="res://back_button.png" id="11_h1wq0"]
 [ext_resource type="PackedScene" uid="uid://0ej33l3lw48x" path="res://menu_select.tscn" id="13_g7jxm"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_g7jxm"]
+load_path = "res://.godot/imported/menubg.png-5f549d5847f00dd7ce0d7d6822eb0dd3.ctex"
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_iqepy"]
 shader = ExtResource("3_nrnbx")
@@ -56,13 +59,24 @@ script = ExtResource("1_ouk20")
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1049635276]
 layer = -86
 
+[node name="TextureRect2" type="TextureRect" parent="CanvasLayer" unique_id=1563099281]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 1.0
+offset_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("CompressedTexture2D_g7jxm")
+metadata/_edit_use_anchors_ = true
+
 [node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=192756852]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("3_4hy44")
+texture = ExtResource("2_g7jxm")
 metadata/_edit_use_anchors_ = true
 
 [node name="Main" type="Control" parent="." unique_id=1334353231]
@@ -128,6 +142,69 @@ offset_right = 274.5
 offset_bottom = 39.499992
 texture_normal = ExtResource("11_h1wq0")
 texture_pressed = ExtResource("11_dwrpx")
+
+[node name="TextureButton" parent="MenuSelect/TextureRect/CenterContainer/GridContainer" parent_id_path=PackedInt32Array(444687357, 98630985) index="0" unique_id=884042725]
+texture_disabled = null
+
+[node name="TextureButton21" parent="MenuSelect/TextureRect/CenterContainer/GridContainer" parent_id_path=PackedInt32Array(444687357, 98630985) index="1" unique_id=923528008]
+texture_disabled = null
+
+[node name="TextureButton2" parent="MenuSelect/TextureRect/CenterContainer/GridContainer" parent_id_path=PackedInt32Array(444687357, 98630985) index="2" unique_id=610278266]
+texture_disabled = null
+
+[node name="TextureButton3" parent="MenuSelect/TextureRect/CenterContainer/GridContainer" parent_id_path=PackedInt32Array(444687357, 98630985) index="3" unique_id=681530797]
+texture_disabled = null
+
+[node name="TextureButton4" parent="MenuSelect/TextureRect/CenterContainer/GridContainer" parent_id_path=PackedInt32Array(444687357, 98630985) index="4" unique_id=950385415]
+texture_disabled = null
+
+[node name="TextureButton5" parent="MenuSelect/TextureRect/CenterContainer/GridContainer" parent_id_path=PackedInt32Array(444687357, 98630985) index="5" unique_id=2021263547]
+texture_disabled = null
+
+[node name="TextureButton6" parent="MenuSelect/TextureRect/CenterContainer/GridContainer" parent_id_path=PackedInt32Array(444687357, 98630985) index="6" unique_id=1535470709]
+texture_disabled = null
+
+[node name="TextureButton7" parent="MenuSelect/TextureRect/CenterContainer/GridContainer" parent_id_path=PackedInt32Array(444687357, 98630985) index="7" unique_id=1342120716]
+texture_disabled = null
+
+[node name="TextureButton8" parent="MenuSelect/TextureRect/CenterContainer/GridContainer" parent_id_path=PackedInt32Array(444687357, 98630985) index="8" unique_id=254510991]
+texture_disabled = null
+
+[node name="TextureButton9" parent="MenuSelect/TextureRect/CenterContainer/GridContainer" parent_id_path=PackedInt32Array(444687357, 98630985) index="9" unique_id=1639001549]
+texture_disabled = null
+
+[node name="TextureButton10" parent="MenuSelect/TextureRect/CenterContainer/GridContainer" parent_id_path=PackedInt32Array(444687357, 98630985) index="10" unique_id=1591996595]
+texture_disabled = null
+
+[node name="TextureButton11" parent="MenuSelect/TextureRect/CenterContainer/GridContainer" parent_id_path=PackedInt32Array(444687357, 98630985) index="11" unique_id=1903631803]
+texture_disabled = null
+
+[node name="TextureButton12" parent="MenuSelect/TextureRect/CenterContainer/GridContainer" parent_id_path=PackedInt32Array(444687357, 98630985) index="12" unique_id=596084505]
+texture_disabled = null
+
+[node name="TextureButton13" parent="MenuSelect/TextureRect/CenterContainer/GridContainer" parent_id_path=PackedInt32Array(444687357, 98630985) index="13" unique_id=48865593]
+texture_disabled = null
+
+[node name="TextureButton14" parent="MenuSelect/TextureRect/CenterContainer/GridContainer" parent_id_path=PackedInt32Array(444687357, 98630985) index="14" unique_id=1177769766]
+texture_disabled = null
+
+[node name="TextureButton15" parent="MenuSelect/TextureRect/CenterContainer/GridContainer" parent_id_path=PackedInt32Array(444687357, 98630985) index="15" unique_id=25647001]
+texture_disabled = null
+
+[node name="TextureButton16" parent="MenuSelect/TextureRect/CenterContainer/GridContainer" parent_id_path=PackedInt32Array(444687357, 98630985) index="16" unique_id=195248904]
+texture_disabled = null
+
+[node name="TextureButton17" parent="MenuSelect/TextureRect/CenterContainer/GridContainer" parent_id_path=PackedInt32Array(444687357, 98630985) index="17" unique_id=937574421]
+texture_disabled = null
+
+[node name="TextureButton18" parent="MenuSelect/TextureRect/CenterContainer/GridContainer" parent_id_path=PackedInt32Array(444687357, 98630985) index="18" unique_id=1611343002]
+texture_disabled = null
+
+[node name="TextureButton19" parent="MenuSelect/TextureRect/CenterContainer/GridContainer" parent_id_path=PackedInt32Array(444687357, 98630985) index="19" unique_id=36599102]
+texture_disabled = null
+
+[node name="TextureButton20" parent="MenuSelect/TextureRect/CenterContainer/GridContainer" parent_id_path=PackedInt32Array(444687357, 98630985) index="20" unique_id=1507079152]
+texture_disabled = null
 
 [connection signal="pressed" from="Main/start" to="." method="_on_start_pressed"]
 [connection signal="pressed" from="Main/settings" to="." method="_on_settings_pressed"]

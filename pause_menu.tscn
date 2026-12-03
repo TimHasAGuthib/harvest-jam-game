@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://djoi8t2doh6mu"]
+
+[ext_resource type="Script" uid="uid://xeqbu7vqmdxc" path="res://pause_menu.gd" id="1_2nc7s"]
+[ext_resource type="Shader" uid="uid://caht1qhfewafj" path="res://shadow.gdshader" id="1_05uyy"]
+[ext_resource type="Texture2D" uid="uid://d0ttrv0j0gjq3" path="res://pause-menu.png" id="2_p81d2"]
+[ext_resource type="Texture2D" uid="uid://cwooeojdq7rlw" path="res://paused-text.png" id="3_05uyy"]
+[ext_resource type="Texture2D" uid="uid://br8sq52ij2pr7" path="res://menu-button.png" id="4_p81d2"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_d3xb4"]
+shader = ExtResource("1_05uyy")
+shader_parameter/debug = false
+shader_parameter/border_scale = 2.0
+shader_parameter/shadow_offset = Vector2(-4.735, -1.925)
+shader_parameter/color = Color(0, 0, 0, 0.208)
+shader_parameter/blur_amount = 0.0
+shader_parameter/shadow_scale = 1.5
+shader_parameter/disable_rotating = false
+
+[node name="pause_menu" type="Control" unique_id=1360016519]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_2nc7s")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=3806118]
+process_mode = 3
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.27395758, 0.27395758, 0.27395758, 0.86800003)
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=130208226]
+material = SubResource("ShaderMaterial_d3xb4")
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -64.0
+offset_top = -64.0
+offset_right = 64.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(3.6, 3.6)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = ExtResource("2_p81d2")
+metadata/_edit_lock_ = true
+
+[node name="SettingsText" type="Sprite2D" parent="TextureRect" unique_id=988683207]
+position = Vector2(85.27779, 31.666666)
+scale = Vector2(1.13, 0.784)
+texture = ExtResource("3_05uyy")
+hframes = 5
+frame = 4
+
+[node name="TextureButton" type="TextureButton" parent="TextureRect" unique_id=851991100]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -22.222214
+offset_top = -17.499992
+offset_right = 41.777786
+offset_bottom = 22.500008
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.645, 0.645)
+texture_normal = ExtResource("4_p81d2")
+
+[connection signal="pressed" from="TextureRect/TextureButton" to="." method="_on_texture_button_pressed"]

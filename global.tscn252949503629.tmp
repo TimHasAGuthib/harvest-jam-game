@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://mugu7kx2jy7q"]
+
+[ext_resource type="Script" uid="uid://bxbej2eiq8ifo" path="res://global.gd" id="1_6q3x5"]
+[ext_resource type="AudioStream" uid="uid://47qx5wjf2y3s" path="res://harvest_jam_soundtrack_regular.wav" id="2_8tbuy"]
+[ext_resource type="AudioStream" uid="uid://b215800p8e8iu" path="res://harvest_jam_soundtrack.wav" id="3_hhif3"]
+[ext_resource type="Script" uid="uid://dfnhbydf65nh3" path="res://music_player.gd" id="4_74nqk"]
+
+[sub_resource type="AudioStreamSynchronized" id="AudioStreamSynchronized_vcyhq"]
+stream_count = 2
+stream_0/stream = ExtResource("2_8tbuy")
+stream_0/volume = 0.0
+stream_1/stream = ExtResource("3_hhif3")
+stream_1/volume = 0.0
+
+[node name="global" type="Node" unique_id=1809831523]
+script = ExtResource("1_6q3x5")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1689099440]
+process_mode = 3
+stream = SubResource("AudioStreamSynchronized_vcyhq")
+bus = &"Music"
+script = ExtResource("4_74nqk")

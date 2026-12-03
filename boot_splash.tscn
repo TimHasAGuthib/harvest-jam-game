@@ -1,0 +1,89 @@
+[gd_scene format=3 uid="uid://bltmmgatriffd"]
+
+[ext_resource type="Script" uid="uid://dn6cqmrksqvgw" path="res://boot_splash.gd" id="1_n2hxm"]
+[ext_resource type="Texture2D" uid="uid://r6u0hd5llf8t" path="res://boot-splash-1.png" id="2_e7rvy"]
+[ext_resource type="Texture2D" uid="uid://daf6xs2c14iey" path="res://boot-splash-2.png" id="3_w7sdk"]
+
+[sub_resource type="Animation" id="Animation_e7rvy"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/TextureRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_w7sdk"]
+resource_name = "splash"
+length = 6.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/TextureRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 3, 4),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 0), Color(0, 0, 0, 0), Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ndo6g"]
+_data = {
+&"RESET": SubResource("Animation_e7rvy"),
+&"splash": SubResource("Animation_w7sdk")
+}
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qgrli"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_e7rvy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_w7sdk")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="BootSplash" type="Control" unique_id=2070946234 node_paths=PackedStringArray("anim")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_n2hxm")
+anim = NodePath("AnimationPlayer")
+file = "uid://co1eh3ijkix4y"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=363683098]
+libraries/ = SubResource("AnimationLibrary_ndo6g")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1852635568]
+
+[node name="TextureRect" type="ColorRect" parent="CanvasLayer" unique_id=1587317488]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=579315266]
+scale = Vector2(3.621, 3.621)
+sprite_frames = SubResource("SpriteFrames_qgrli")
+autoplay = "default"
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1214202042]
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

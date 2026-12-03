@@ -16,12 +16,64 @@
 [ext_resource type="PackedScene" uid="uid://cn0ck2q2322am" path="res://Levels/level_something_8.tscn" id="13_215e1"]
 [ext_resource type="PackedScene" uid="uid://dhv4842ciffl5" path="res://Levels/level_something_9.tscn" id="14_7sc4i"]
 [ext_resource type="PackedScene" uid="uid://b3aocflin6mq2" path="res://Levels/level_something_11.tscn" id="15_80cx4"]
+[ext_resource type="PackedScene" uid="uid://hy64p426wscw" path="res://Levels/level_something_12.tscn" id="16_x5p1p"]
+[ext_resource type="PackedScene" uid="uid://djoi8t2doh6mu" path="res://pause_menu.tscn" id="17_e8heu"]
+[ext_resource type="PackedScene" uid="uid://bqta4gsugwktv" path="res://Levels/level_something_13.tscn" id="17_qhcbd"]
+[ext_resource type="Texture2D" uid="uid://pnyd5ixf1w6" path="res://settings-text.png" id="18_boyg6"]
+[ext_resource type="PackedScene" uid="uid://b3lqif62w18qe" path="res://Levels/level_final.tscn" id="18_f1jbl"]
+[ext_resource type="PackedScene" uid="uid://ptmudppkc4cj" path="res://menu_settings.tscn" id="18_rvswv"]
+[ext_resource type="PackedScene" uid="uid://vvj024ye0svc" path="res://level_somethingsomething.tscn" id="18_vaj68"]
+[ext_resource type="Texture2D" uid="uid://dc7t3rda4ta8v" path="res://back_button.png" id="20_hb5m1"]
+[ext_resource type="Texture2D" uid="uid://digoluepxa7ld" path="res://back_button3.png" id="21_x5p1p"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vcyhq"]
+atlas = ExtResource("18_boyg6")
+region = Rect2(192.365, 0, 63.975, 0)
 
 [node name="game" type="Node2D" unique_id=1836346859 groups=["game"]]
 script = ExtResource("1_feb5d")
-levels = Array[PackedScene]([ExtResource("2_7jktm"), ExtResource("2_e2o6t"), ExtResource("3_fc0e3"), ExtResource("5_eow3j"), ExtResource("5_mfdv2"), ExtResource("2_ryrav"), ExtResource("2_j5wjh"), ExtResource("2_vef74"), ExtResource("2_hve3p"), ExtResource("11_iotsf"), ExtResource("12_lc2xo"), ExtResource("13_215e1"), ExtResource("14_7sc4i"), ExtResource("15_80cx4")])
-start_level_debug = 1
+levels = Array[PackedScene]([ExtResource("2_7jktm"), ExtResource("2_e2o6t"), ExtResource("3_fc0e3"), ExtResource("5_eow3j"), ExtResource("5_mfdv2"), ExtResource("2_ryrav"), ExtResource("2_j5wjh"), ExtResource("2_vef74"), ExtResource("2_hve3p"), ExtResource("11_iotsf"), ExtResource("12_lc2xo"), ExtResource("13_215e1"), ExtResource("14_7sc4i"), ExtResource("15_80cx4"), ExtResource("16_x5p1p"), ExtResource("17_qhcbd"), ExtResource("18_vaj68"), ExtResource("18_f1jbl")])
 
 [node name="CharacterBody2D" parent="." unique_id=1227583610 instance=ExtResource("1_80nbo")]
 
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=812091893]
+process_mode = 3
+layer = 0
+
+[node name="pause_menu" parent="CanvasLayer" unique_id=1360016519 instance=ExtResource("17_e8heu")]
+process_mode = 3
+
+[node name="ColorRect" parent="CanvasLayer/pause_menu" index="0" unique_id=3806118]
+color = Color(0.27395758, 0.27395758, 0.27395758, 0.19900002)
+
+[node name="TextureButton" parent="CanvasLayer/pause_menu/TextureRect" parent_id_path=PackedInt32Array(1360016519, 130208226) index="1" unique_id=851991100]
+offset_bottom = 14.500008
+
+[node name="TextureButton2" type="TextureButton" parent="CanvasLayer/pause_menu/TextureRect" parent_id_path=PackedInt32Array(1360016519, 130208226) index="2" unique_id=1918442590]
+layout_mode = 0
+offset_left = 55.833332
+offset_top = 90.83333
+offset_right = 118.833336
+offset_bottom = 122.83333
+scale = Vector2(0.68, 0.68)
+texture_normal = SubResource("AtlasTexture_vcyhq")
+
+[node name="Control" parent="CanvasLayer/pause_menu" unique_id=1972120394 instance=ExtResource("18_rvswv")]
+visible = false
+layout_mode = 1
+
+[node name="back" type="TextureButton" parent="CanvasLayer/pause_menu/Control/TextureRect" parent_id_path=PackedInt32Array(1972120394, 1732031194) index="7" unique_id=205767943]
+layout_mode = 0
+offset_left = 126.66667
+offset_top = 90.00001
+offset_right = 188.66667
+offset_bottom = 142.0
+texture_normal = ExtResource("20_hb5m1")
+texture_pressed = ExtResource("21_x5p1p")
+
 [connection signal="next_level" from="." to="." method="_on_next_level"]
+[connection signal="pressed" from="CanvasLayer/pause_menu/TextureRect/TextureButton2" to="CanvasLayer/pause_menu" method="_on_texture_button_2_pressed"]
+[connection signal="pressed" from="CanvasLayer/pause_menu/Control/TextureRect/back" to="CanvasLayer/pause_menu" method="_on_back_pressed"]
+
+[editable path="CanvasLayer/pause_menu"]
+[editable path="CanvasLayer/pause_menu/Control"]

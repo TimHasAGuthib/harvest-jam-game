@@ -11,7 +11,7 @@ var is_destroying = false
 func _physics_process(delta: float) -> void:
 	if is_destroying == true:
 		return
-	# Convert global direction into local space so rotating the Area2D doesn't skew the ray
+
 	ray.target_position = to_local(global_position + direction * speed * delta)
 	ray.force_raycast_update() 
 

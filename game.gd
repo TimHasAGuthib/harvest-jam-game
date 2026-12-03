@@ -7,7 +7,8 @@ signal next_level
 var level = 1
 @onready var player = get_tree().get_first_node_in_group("player")
 func _ready() -> void:
-
+	
+	
 	if Global.queued_level != -1:
 		start_level_debug = Global.queued_level
 		level = start_level_debug
@@ -21,6 +22,11 @@ func _process(_delta: float) -> void:
 		game._restart_level()
 
 func load_level():
+	print(level)
+	if level == 19:
+		Global.get_node("AudioStreamPlayer").playing = false
+		Global.get_tree().call_deferred("change_scene_to_file", "res://end_custcene.tscn")
+		return
 	var level_scene = levels[level-1].instantiate()
 	add_child(level_scene)
 	
